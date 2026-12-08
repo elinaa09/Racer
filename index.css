@@ -1,0 +1,36 @@
+body{
+    background-image: url('assets/racerrbg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+h1{
+    color: #601605;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin-top: 0px;
+}
+
+button{
+    background-color: #601605;
+    border:none ;
+    padding:  10px 20px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+button:hover {
+  background-color: #da8942;
+}
+
+#highScore {
+  color: #cfae42;
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;  
+}
+
+
