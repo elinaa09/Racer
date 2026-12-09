@@ -12,7 +12,7 @@ canvas.height = 500;
 const leftLane = 150;
 const centerLane =250;
 const rightLane  = 350;
-const lanes      = [leftLane, centerLane, rightLane];
+const lanes = [leftLane, centerLane, rightLane];
 
 let markerY = 0;
 
@@ -35,4 +35,47 @@ fireImage.src   = "fire.png";
 
 // spritesheet info
 const sheetCols = 4
+const sheetRows = 4;
+const cellW     = 310;
+const cellH     = 480;
+
+let cars = [];
+
+let score    = 0;
+let speed    = 4;
+let gameover = false;
+let crashX   = 0;
+let crashY   = 0;
+
+let highScore = 0;
+
+const saved = localStorage.getItem("racerHighScore");
+if (saved){
+    highScore = parseInt(saved);
+}
+
+document.getElementById("high-score").textContent = highScore;
+
+
+
+// animate lane markers
+ markerY = markerY + speed * 2;
+  if (markerY >= 100) {
+        markerY = 0;
+  }
+
+   ctx.fillStyle = "white";
+    for (let y = -100; y < canvas.height; y += 100) {
+        ctxfillRect(leftLane   + 45, y + markerY, 10, 50);
+        ctxfillRect(centerLane + 45, y + markerY, 10, 50);
+    }
+
+     // frozen frame when game is over
+    if (gameover) {
+        drawPlayer();
+        drawCars();
+        drawFire();
+        return;
+    }
+
 
