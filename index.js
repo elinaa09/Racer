@@ -15,9 +15,19 @@ function showSelected() {
 }
 showSelected()
 
+levelButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        difficulty = button.dataset.level
+        localStorage.setItem('difficulty' , difficulty)
+        showSelected()
+    })
+})
+
+
 startButton.addEventListener('click', () => {
     const clickSound = document.getElementById('clickSound')
     clickSound.play()
+    setTimeout(() => {
     window.location.href = 'racer.html'
-}
-)
+    }, 200) 
+  })
