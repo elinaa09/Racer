@@ -75,6 +75,30 @@ document.addEventListener("keydown", function(e) {
 });
 
 
+//add a new opponent car
+function addCar(){
+      
+    const randomLane = lanes[Math.floor(Math.random() * lanes.length)];
+}
+
+
+// pick a random car from the spritesheet
+    const randomCol = Math.floor(Math.random() * sheetCols);
+    const randomRow = Math.floor(Math.random() * sheetRows);
+
+    const newCar= {
+         x:   randomLane,
+         y:   -100,
+         w:   50,
+         h:   80,
+         col: randomCol,
+         row: randomRow
+    };
+
+    cars.push(newCar);
+}
+
+
 
 
 // animate lane markers
