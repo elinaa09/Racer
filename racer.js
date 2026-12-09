@@ -54,7 +54,26 @@ if (saved){
     highScore = parseInt(saved);
 }
 
+
 document.getElementById("high-score").textContent = highScore;
+
+//keyboard input
+document.addEventListener("keydown", function(e) {
+
+    if (gameover) {
+         return;
+    }
+
+     if (e.code == "ArrowLeft" && playerX > leftLane) {
+        playerX = playerX - 100;
+     }
+
+     if (e.code =="ArrowRight" && playerX < rightLane) {
+        playerX = playerX + 100;
+    }
+ 
+});
+
 
 
 
