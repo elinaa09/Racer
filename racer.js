@@ -96,8 +96,72 @@ function addCar(){
     };
 
     cars.push(newCar);
+
+
+function  drawCarFromSheet(car) {
+
+    // where to draw on the canvas
+    const drawX = car.x - car.w / 2;
+    const drawY = car.y - car.h / 2;
+
+     // where to cut from on the spritesheet
+    const srcX = car.col * cellW;
+    const srcY = car.row * cellH;
+
+    ctx.drawImage(
+         sheetImage,
+         srcX, srcY, cellW, cellH,
+           drawX, drawY, car.w, car.h  // draw on canvas
+    );
 }
 
+function isCrashing(car) {
+
+    const playerLeft   = playerX - playerW / 2;
+    const playerRight  = playerX + playerW / 2;
+    const playerTop    = playerY - playerH / 2;
+    const playerBottom = playerY + playerH / 2;
+
+    const carLeft = car.x - car.w / 2;
+    const carRight  = car.x + car.w / 2;
+    const carTop = car.y - car.h / 2;
+    const carBottom = car.y + car.h / 2;
+
+    const hitsX = playerLeft < carRight  && playerRight  > carLeft;
+    const hitsY = playerTop < carBottom && playerBottom > carTop;
+
+     return hitsX && hitsY;
+}
+
+function doGameOver() {
+
+    gameover = true;
+    crashX   = playerX;
+    crashY = playerY - playerH / 2;
+ 
+    if (score > highScore) {
+        highScore = score;
+        localStorage.setItem("driveHighScore", highScore);
+    }
+
+     document.getElementBId("final-score").textContent = score;
+     document.getElementById("final-high").textContent  = highScore;
+     document.getElementById("game-over-screen").classList.remove("hidden");
+    }
+
+function  restartGame() {
+    playerX = 250;
+    playerY = 400;
+    cars = [];
+    score = 0;
+    speed = 4;
+    gameover = false;
+    marker = 0;
+
+    document.getElementById("final-score").textContent = score;
+    document.getElementById("final-high").textContent = highScore;
+    document.getElementById("game-over-screen").classissue.remove("hidden");
+}
 
 
 
@@ -120,5 +184,3 @@ function addCar(){
         drawFire();
         return;
     }
-
-
