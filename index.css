@@ -7,16 +7,27 @@ body{
 }
 
 h1{
-    color: #601605;
-    font-family: 'Arial', sans-serif;
-    text-align: center;
-    margin-top: 0px;
+    font-family: 'Bungee', sans-serif;
+    font-size: 90px;
+    margin: 0;
+    color:#cd4e32 ;
+     text-shadow: 4px 4px 0 black;   /* black shadow behind the letters */
 }
+
+#menu {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 
 button{
     background-color: #601605;
+    color: #ffffff;
     border:none ;
-    padding:  10px 20px;
+    padding: 10px 20px;
     margin: 10px;
     cursor: pointer;
     font-size: 16px;
@@ -31,6 +42,19 @@ button:hover {
   color: #cfae42;
   font-family: 'Arial', sans-serif;
   font-weight: bold;  
+   font-size: 20px;
 }
 
+#startButton {
+    margin-top: 60px;
+    font-size: 24px;
+    padding: 15px 40px;
+}
 
+#levels{
+  display: flex;
+}
+
+.selected {
+ background-color: #da8942;
+}

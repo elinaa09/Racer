@@ -3,12 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+
     <link rel="stylesheet" href="index.css">
     <title>Runner</title>
 
 </head>
 <body>
      <audio id="bgMusic" src="assets/font.mp3" loop autoplay></audio>
+     <audio id="clickSound" src="assets/click.mp3"></audio>
 
       <div id="menu">
         <h1>Racer</h1>
@@ -16,7 +22,13 @@
 
         <button id="startButton">lets do it </button>
 
-        <audio id="clickSound" src="assets/click.mp3"></audio>
+        <div id="levels">
+            <button class="level" data-level="easy">Easy</button>
+            <button class="level selected" data-level="normal">Normal</button>
+            <button class="level" data-level="hard">Hard</button>
+        </div>
+
+        
       </div>
 
       <script src="index.js"></script>
