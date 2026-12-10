@@ -26,7 +26,7 @@ levelButtons.forEach((button) => {
 
 startButton.addEventListener('click', () => {
     const clickSound = document.getElementById('clickSound')
-    clickSound.play()
+    clickSound.play().catch(() => {})
     setTimeout(() => {
     window.location.href = 'racer.html'
     }, 200) 

@@ -99,8 +99,6 @@ document.addEventListener("keydown", function(e) {
 function addCar(){
       
     const randomLane = lanes[Math.floor(Math.random() * lanes.length)];
-}
-
 
 // pick a random car from the spritesheet
     const randomCol = Math.floor(Math.random() * sheetCols);
@@ -116,7 +114,7 @@ function addCar(){
     };
 
     cars.push(newCar);
-
+}
 
 function  drawCarFromSheet(car) {
 
@@ -187,10 +185,11 @@ function doGameOver() {
  
     if (score > highScore) {
         highScore = score;
-        localStorage.setItem("driveHighScore", highScore);
+        localStorage.setItem(scoreKey, highScore);
+    
     }
      document.getElementById("high-score").textContent = highScore;
-     document.getElementBId("final-score").textContent = score;
+     document.getElementById("final-score").textContent = score;
      document.getElementById("final-high").textContent  = highScore;
      document.getElementById("game-over-screen").classList.remove("hidden");
     }
@@ -208,7 +207,19 @@ function  restartGame() {
     document.getElementById("game-over-screen").classList.add("hidden");
 }
 
+function drawEverything() {
+    ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+    drawLaneMarkers();
+    drawCars();
+    drawPlayer();
+
+    if (gameover) {
+        drawFire();
+    }
+}
+
 function update() {
+
     if (gameover) {
         drawEverything();
         return;
@@ -219,13 +230,6 @@ function update() {
   if (markerY >= 100) {
         markerY = 0;
   }
-
-   ctx.fillStyle = "white";
-    for (let y = -100; y < canvas.height; y += 100) {
-        ctxfillRect(leftLane   + 45, y + markerY, 10, 50);
-        ctxfillRect(centerLane + 45, y + markerY, 10, 50);
-    }
-
 
    // move each car down
      for (let i = 0; i < cars.length; i++) {
@@ -253,28 +257,16 @@ function update() {
             score = score + 1;
             document.getElementById("current-score").textContent = score;
  
-            if (score % 3 == 0) {
+            // go faster every few cars, but not past the level's max speed
+            if (score % settings.speedUpEvery == 0 && speed < settings.maxSpeed) {
                 speed = speed + 1;
             }
         }
     }
 
-    // car left the screen: point for you
-    if (cars[i].y - cars[i].h / 2 > canvas.height) {
-        cars.splice(i, 1);
-        i = i -1;
-        score = score + 1;
-        document.getElementById("current-score").texContent = score;
-
-        // go faster every
-        if (score % settings.speedUpEvery == 0 && speed < settings.maxSpeed) {
-                speed = speed + 1;
-        }
-    }
-}
 
     // add new car if fewer than 2 on screen
-    if (cars.length < 2) {
+    if (cars.length < settings.maxCars) {
 
        let topIsClear = true;
 
@@ -291,3 +283,4 @@ function update() {
  drawEverything();
 }
 setInterval(update, 1000 / 60);
+}
