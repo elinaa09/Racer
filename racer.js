@@ -12,7 +12,7 @@ document.addEventListener("keydown", function() {
 const level = localStorage.getItem("difficulty") || "normal";
 
 const levels = {
-    easy: {startspeed:3, maxSpeed: 8,  maxCars: 2, speedUpEvery: 5 },
+    easy: { startSpeed: 3, maxSpeed: 8, maxCars: 2, speedUpEvery: 5 },
     normal: { startSpeed: 4, maxSpeed: 11, maxCars: 2, speedUpEvery: 3 },
     hard: { startSpeed: 6, maxSpeed:14, maxCars: 3, speedUpEvery: 2 }
 };
@@ -231,48 +231,40 @@ function update() {
         markerY = 0;
   }
 
-   // move each car down
-     for (let i = 0; i < cars.length; i++) {
-         cars[i].y = cars[i].y + speed;
-         
-        if (isCrashing(cars[i])) {
-             doGameOver();
-             return;
+//move each car down
+for (let i = 0; i < cars.length; i++) {
 
-        }
+    cars[i].y = cars[i].y + speed;
 
-            //move each car down
-              for (let i = 0; i < cars.length; i++) {
-
-                 cars[i].y = cars[i].y + speed;
-
-                 if (isCrashing(cars[i])) {
-                    doGameOver();
-                    return;
-                 }
-
-                 if (cars[i].y - cars[i].h / 2 > canvas.height) {
-            cars.splice(i, 1);
-            i = i - 1;
-            score = score + 1;
-            document.getElementById("current-score").textContent = score;
- 
-            // go faster every few cars, but not past the level's max speed
-            if (score % settings.speedUpEvery == 0 && speed < settings.maxSpeed) {
-                speed = speed + 1;
-            }
-        }
+    if (isCrashing(cars[i])) {
+        doGameOver();
+        drawEverything();
+        return;
     }
 
+if (cars[i].y - cars[i].h / 2 > canvas.height) {
+     cars.splice(i, 1);
+     i = i - 1;
+     score = score + 1;
+     document.getElementById("current-score").textContent = score;
+ 
+ // go faster every few cars, but not past the level's max speed
+        if (score % settings.speedUpEvery == 0 && speed < settings.maxSpeed) {
+            speed = speed + 1;
 
-    // add new car if fewer than 2 on screen
-    if (cars.length < settings.maxCars) {
+        }
+    }
+}
 
-       let topIsClear = true;
 
-       for (let i = 0; i < cars.length; i++) {
+// add new car if fewer than 2 on screen
+if (cars.length < settings.maxCars) {
+
+    let topIsClear = true;
+
+    for (let i = 0; i < cars.length; i++) {
         if (cars[i].y < cars[i].h * 1.5) {
-                topIsClear = false;
+            topIsClear = false;
         }
     }
 
@@ -280,7 +272,9 @@ function update() {
           addCar();
     }
 }
+
  drawEverything();
+
 }
+
 setInterval(update, 1000 / 60);
-}
