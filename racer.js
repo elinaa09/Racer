@@ -1,4 +1,4 @@
-const bgMusic = new Audio("../assets/bg.mp3");
+const bgMusic = new Audio("assets/raceaudio.mp3");
 bgMusic.loop = true;
 bgMusic.play().catch(() => {});
 
