@@ -15,19 +15,26 @@ function showSelected() {
 }
 showSelected()
 
+// one function that plays the click sound
+function playClick(){
+    clickSound.currentTime = 0
+    clickSound.play().catch((error) => console.log('click sound problem:',error))
+} 
+
+
 levelButtons.forEach((button) => {
     button.addEventListener('click', () => {
         difficulty = button.dataset.level
         localStorage.setItem('difficulty' , difficulty)
         showSelected()
+        playClick()
     })
 })
 
 
 startButton.addEventListener('click', () => {
-    const clickSound = document.getElementById('clickSound')
-    clickSound.play().catch(() => {})
+    playClick()
     setTimeout(() => {
     window.location.href = 'racer.html'
-    }, 200) 
+    }, 500) 
   })
