@@ -63,6 +63,20 @@ h1 {
     letter-spacing: 4px;
 }
 
+#game-over-screen.hidden {
+     display: none;
+}
 
+#game-over-screen button {
+    background-color: #601605;
+    color: hsl(0, 0%, 100%);
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius:6px ;
+}
 
-
+#game-over-screen button:hover {
+    background-color: #da8942;
+}

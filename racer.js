@@ -27,10 +27,10 @@ const playerImage = new Image;
 const sheetImage = new Image;
 const fireImage   = new Image();
 
-bgImage.src     = "carbg.png";
-playerImage.src = "car.png";
-sheetImage.src  = "othercar.png";
-fireImage.src   = "fire.png";
+bgImage.src     = "assets/carbg.png";
+playerImage.src = "assets/car.png";
+sheetImage.src  = "assets/othercar.png";
+fireImage.src   = "assets/fire.png";
 
 
 // spritesheet info
@@ -183,4 +183,55 @@ function  restartGame() {
         drawCars();
         drawFire();
         return;
+    }
+
+   // move each car down
+     for (let i = 0; i < cars.length; i++) {
+         cars[i].y = cars[i].y + speed;
+         
+        if (isCrashing(cars[i])) {
+             doGameOver();
+             return;
+
+            //move each car down
+              for (let i = 0; i < cars.length; i++) {
+
+                 cars[i].y = cars[i].y + speed;
+
+                 if (isCrashing(cars[i])) {
+                    doGameOver();
+                    return;
+                 }
+
+                 if (cars[i].y - cars[i].h / 2 > canvas.height) {
+            cars.splice(i, 1);
+            i = i - 1;
+            score = score + 1;
+            document.getElementById("current-score").textContent = score;
+ 
+            if (score % 3 == 0) {
+                speed = speed + 1;
+            }
+        }
+    }
+
+    // add new car if fewer than 2 on screen
+    if (cars.length < 2) {
+
+       let topIsClear = true;
+
+       for (let i = 0; i < cars.length; i++) {
+        if (cars[i].y < cars[i].h * 1.5) {
+                topIsClear = false;
+        }
+    }
+
+    if (topIsClear) {
+          addCar();
+    }
+}
+drawPlayer();
+drawCars();
+        }
+        setInterval(update, 1000 / 60);
     }
