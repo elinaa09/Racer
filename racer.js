@@ -2,6 +2,19 @@ const bgMusic = new Audio("../assets/bg.mp3");
 bgMusic.loop = true;
 bgMusic.play().catch(() => {});
 
+
+
+// the menu page saves the level, we read it here
+const level = localStorage.getItem("difficulty") || "normal";
+
+const levels = {
+    easy: {startspeed:3,maxSpeed: 8,  maxCars: 2, speedUpEvery: 5 },
+    normal: { startSpeed: 4, maxSpeed: 11, maxCars: 2, speedUpEvery: 3 },
+    hard: { startSpeed: 6, maxSpeed:14, maxCars: 3, speedUpEvery: 2 }
+};
+
+const settings = levels[level] || levels.normal;
+
 // canvas
 const canvas = document.getElementById("board");
 const ctx    = canvas.getContext("2d");
@@ -42,20 +55,23 @@ const cellH     = 480;
 let cars = [];
 
 let score    = 0;
-let speed    = 4;
+let speed    = settings.startSpeed;
 let gameover = false;
 let crashX   = 0;
 let crashY   = 0;
 
+
+// each level keeps its own high score
+const scoreKey = "racerHighScore_" + level;
 let highScore = 0;
 
-const saved = localStorage.getItem("racerHighScore");
-if (saved){
+const saved = localStorage.getItem(scoreKey);
+if (saved) {
     highScore = parseInt(saved);
 }
 
-
 document.getElementById("high-score").textContent = highScore;
+document.getElementById("level-name").textContent = level;
 
 //keyboard input
 document.addEventListener("keydown", function(e) {
@@ -115,6 +131,32 @@ function  drawCarFromSheet(car) {
     );
 }
 
+function drawPlayer() {
+    ctx.drawImage(playerImage, 
+    playerX - playerW / 2,
+    playerY - playerH / 2,
+    playerW, playerH);
+}
+
+function drawCars(){
+    for (let i = 0; i < cars.length; i++) {
+        drawCarFromSheet(cars[i]);
+    }
+}
+
+function drawFire() {
+    ctx.drawImage(fireImage, crashX - 40, crashY - 40, 80, 80);
+}
+
+function drawLaneMarkers() {
+    ctx.fillStyle = "white";
+    for (let y = -100; y < canvas.height; y += 100) {
+      ctx.fillRect(leftLane   + 45, y + markerY, 10, 50);
+      ctx.fillRect(centerLane + 45, y + markerY, 10, 50);
+    }
+}
+
+
 function isCrashing(car) {
 
     const playerLeft   = playerX - playerW / 2;
@@ -143,7 +185,7 @@ function doGameOver() {
         highScore = score;
         localStorage.setItem("driveHighScore", highScore);
     }
-
+     document.getElementById("high-score").textContent = highScore;
      document.getElementBId("final-score").textContent = score;
      document.getElementById("final-high").textContent  = highScore;
      document.getElementById("game-over-screen").classList.remove("hidden");
@@ -154,15 +196,13 @@ function  restartGame() {
     playerY = 400;
     cars = [];
     score = 0;
-    speed = 4;
+    speed = settings.startSpeed;
     gameover = false;
-    marker = 0;
+    markerY = 0;
 
-    document.getElementById("final-score").textContent = score;
-    document.getElementById("final-high").textContent = highScore;
-    document.getElementById("game-over-screen").classissue.remove("hidden");
+    document.getElementById("current-score").textContent = score;
+    document.getElementById("game-over-screen").classList.add("hidden");
 }
-
 
 
 // animate lane markers
