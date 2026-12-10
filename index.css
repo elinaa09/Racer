@@ -7,11 +7,10 @@ body{
 }
 
 h1{
-    font-family: 'Bungee', sans-serif;
     font-size: 90px;
     margin: 0;
     color:#cd4e32 ;
-     text-shadow: 4px 4px 0 black;   /* black shadow behind the letters */
+    text-shadow: 4px 4px 0 black;   /* black shadow behind the letters */
 }
 
 #menu {
@@ -30,7 +29,7 @@ button{
     padding: 10px 20px;
     margin: 10px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 24px;
     border-radius: 5px;
 }
 
@@ -39,15 +38,15 @@ button:hover {
 }
 
 #highScore {
-  color: #cfae42;
-  font-family: 'Arial', sans-serif;
-  font-weight: bold;  
-   font-size: 20px;
+    color: #6e1b04;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;  
+    font-size: 30px;
 }
 
 #startButton {
     margin-top: 60px;
-    font-size: 24px;
+    font-size: 34px;
     padding: 15px 40px;
 }
 
@@ -57,4 +56,9 @@ button:hover {
 
 .selected {
  background-color: #da8942;
+}
+
+/* makes EVERYTHING use Tiny5 Duo, including buttons */
+* {
+    font-family: "Tiny5 Duo", sans-serif !important;
 }

@@ -243,15 +243,16 @@ function update() {
     }
 
 // animate lane markers
- markerY = markerY + speed * 2;
-  if (markerY >= 100) {
+ markerY = markerY + speed * 2 *scale;
+  if (markerY >= laneGap) {
         markerY = 0;
   }
 
 //move each car down
 for (let i = 0; i < cars.length; i++) {
 
-    cars[i].y = cars[i].y + speed;
+    cars[i].y = cars[i].y + speed *scale;
+
 
     if (isCrashing(cars[i])) {
         doGameOver();
@@ -274,7 +275,7 @@ if (cars[i].y - cars[i].h / 2 > canvas.height) {
 }
 
 
-// add new car if fewer than 2 on screen
+// add new car if fewer than level allows
 if (cars.length < settings.maxCars) {
 
     let topIsClear = true;
