@@ -2,10 +2,16 @@ const bgMusic = new Audio("assets/raceaudio.mp3");
 bgMusic.loop = true;
 bgMusic.play().catch(() => {});
 
+const crashMusic = new Audio("assets/bg.mp3");
+crashMusic.loop = true;
+
 // browsers block music until the player does something, so try again on the first key
 document.addEventListener("keydown", function() {
-    bgMusic.play().catch(() => {});
-}, { once: true });
+
+    if (!gameover) {
+        raceMusic.play().catch(() => {});
+    }
+},{ once: true });
 
 
 // the menu page saves the level, we read it here
@@ -18,6 +24,8 @@ const levels = {
 };
 
 const settings = levels[level] || levels.normal;
+
+const scale = 1.3;
 
 // canvas
 const canvas = document.getElementById("board");
@@ -34,10 +42,10 @@ const lanes = [leftLane, centerLane, rightLane];
 let markerY = 0;
 
 //playersize
-const playerW = 50;
-const playerH = 80;
-let playerX = 250;
-let playerY = 400;
+const playerW = 50* scale;
+const playerH = 80* scale;
+let playerX = centerLane;
+let playerY = 400* scale;
 
 const bgImage = new Image();
 const playerImage = new Image(); 
@@ -59,7 +67,7 @@ const cellH     = 480;
 let cars = [];
 
 let score    = 0;
-let speed    = settings.startSpeed;
+let speed  = settings.startSpeed;
 let gameover = false;
 let crashX   = 0;
 let crashY   = 0;
@@ -85,11 +93,11 @@ document.addEventListener("keydown", function(e) {
     }
 
      if (e.code == "ArrowLeft" && playerX > leftLane) {
-        playerX = playerX - 100;
+        playerX = playerX - laneGap;
      }
 
      if (e.code =="ArrowRight" && playerX < rightLane) {
-        playerX = playerX + 100;
+        playerX = playerX + laneGap;
     }
  
 });
@@ -106,9 +114,9 @@ function addCar(){
 
     const newCar= {
          x:   randomLane,
-         y:   -100,
-         w:   50,
-         h:   80,
+         y:   -100* scale,
+         w:   50* scale,
+         h:   80* scale,
          col: randomCol,
          row: randomRow
     };
@@ -147,8 +155,10 @@ function drawCars(){
 }
 
 function drawFire() {
-    ctx.drawImage(fireImage, crashX - 40, crashY - 40, 80, 80);
+    const fireSize = 60 * scale;
+     ctx.drawImage(fireImage, crashX - fireSize / 2, crashY - fireSize / 2, fireSize, fireSize);
 }
+
 
 function drawLaneMarkers() {
     ctx.fillStyle = "white";
@@ -182,6 +192,9 @@ function doGameOver() {
     gameover = true;
     crashX   = playerX;
     crashY = playerY - playerH / 2;
+
+    raceMusic.pause();
+    crashMusic.play().catch(() => {});
  
     if (score > highScore) {
         highScore = score;
@@ -195,13 +208,17 @@ function doGameOver() {
     }
 
 function  restartGame() {
-    playerX = 250;
-    playerY = 400;
+    playerX = centerLane;
+    playerY = 400 *scale;
     cars = [];
     score = 0;
     speed = settings.startSpeed;
     gameover = false;
     markerY = 0;
+
+    crashMusic.pause();
+    raceMusic.currentTime =0;
+    raceMusic.play().catch(() => {});
 
     document.getElementById("current-score").textContent = score;
     document.getElementById("game-over-screen").classList.add("hidden");
