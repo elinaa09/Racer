@@ -5,12 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Drive with Mimi</title>
         <link rel="stylesheet" href="racer.css">
-</html>
+    </head>
 
 <body>
     <h1>Racer</h1>
 
      <div id="score-board">
+            <span>Level: <span id="level-name"></span></span>
             <span>Score: <span id="current-score">0</span></span>
             <span>Best: <span id="high-score">0</span></span>
         </div>
@@ -23,8 +24,10 @@
             <p>Score: <span id="final-score">0</span></p>
             <p>Best: <span id="final-high">0</span></p>
             <button onclick="restartGame()">Play Again</button>
+            <button onclick="window.location.href='index.html'">Menu</button>
 
           </div>
 
         <script src="racer.js"></script>
 </body>
+</html>

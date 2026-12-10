@@ -2,13 +2,17 @@ const bgMusic = new Audio("../assets/bg.mp3");
 bgMusic.loop = true;
 bgMusic.play().catch(() => {});
 
+// browsers block music until the player does something, so try again on the first key
+document.addEventListener("keydown", function() {
+    bgMusic.play().catch(() => {});
+}, { once: true });
 
 
 // the menu page saves the level, we read it here
 const level = localStorage.getItem("difficulty") || "normal";
 
 const levels = {
-    easy: {startspeed:3,maxSpeed: 8,  maxCars: 2, speedUpEvery: 5 },
+    easy: {startspeed:3, maxSpeed: 8,  maxCars: 2, speedUpEvery: 5 },
     normal: { startSpeed: 4, maxSpeed: 11, maxCars: 2, speedUpEvery: 3 },
     hard: { startSpeed: 6, maxSpeed:14, maxCars: 3, speedUpEvery: 2 }
 };
@@ -35,9 +39,9 @@ const playerH = 80;
 let playerX = 250;
 let playerY = 400;
 
-const bgImage = new Image;
-const playerImage = new Image; 
-const sheetImage = new Image;
+const bgImage = new Image();
+const playerImage = new Image(); 
+const sheetImage = new Image();
 const fireImage   = new Image();
 
 bgImage.src     = "assets/carbg.png";
@@ -47,7 +51,7 @@ fireImage.src   = "assets/fire.png";
 
 
 // spritesheet info
-const sheetCols = 4
+const sheetCols = 4;
 const sheetRows = 4;
 const cellW     = 310;
 const cellH     = 480;
@@ -73,7 +77,7 @@ if (saved) {
 document.getElementById("high-score").textContent = highScore;
 document.getElementById("level-name").textContent = level;
 
-//keyboard input
+//keyboard 
 document.addEventListener("keydown", function(e) {
 
     if (gameover) {
@@ -204,6 +208,11 @@ function  restartGame() {
     document.getElementById("game-over-screen").classList.add("hidden");
 }
 
+function update() {
+    if (gameover) {
+        drawEverything();
+        return;
+    }
 
 // animate lane markers
  markerY = markerY + speed * 2;
@@ -217,13 +226,6 @@ function  restartGame() {
         ctxfillRect(centerLane + 45, y + markerY, 10, 50);
     }
 
-     // frozen frame when game is over
-    if (gameover) {
-        drawPlayer();
-        drawCars();
-        drawFire();
-        return;
-    }
 
    // move each car down
      for (let i = 0; i < cars.length; i++) {
@@ -232,6 +234,8 @@ function  restartGame() {
         if (isCrashing(cars[i])) {
              doGameOver();
              return;
+
+        }
 
             //move each car down
               for (let i = 0; i < cars.length; i++) {
@@ -255,6 +259,20 @@ function  restartGame() {
         }
     }
 
+    // car left the screen: point for you
+    if (cars[i].y - cars[i].h / 2 > canvas.height) {
+        cars.splice(i, 1);
+        i = i -1;
+        score = score + 1;
+        document.getElementById("current-score").texContent = score;
+
+        // go faster every
+        if (score % settings.speedUpEvery == 0 && speed < settings.maxSpeed) {
+                speed = speed + 1;
+        }
+    }
+}
+
     // add new car if fewer than 2 on screen
     if (cars.length < 2) {
 
@@ -270,8 +288,6 @@ function  restartGame() {
           addCar();
     }
 }
-drawPlayer();
-drawCars();
-        }
-        setInterval(update, 1000 / 60);
-    }
+ drawEverything();
+}
+setInterval(update, 1000 / 60);
