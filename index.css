@@ -58,7 +58,7 @@ button:hover {
  background-color: #da8942;
 }
 
-/* makes EVERYTHING use Tiny5 Duo, including buttons */
+
 * {
     font-family: "Tiny5 Duo", sans-serif !important;
 }
